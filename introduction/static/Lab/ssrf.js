@@ -1,4 +1,13 @@
 
+// Helper function to escape HTML special characters
+function escapeHTML(str) {
+    return str.replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#039;');
+}
+
 function frame1to2(){
     // frame 1 to 2
     document.getElementById('ssrf-frame-1').style.display = 'none';
@@ -73,7 +82,7 @@ function checkcode(){
     .then((result) => {
         console.log(result);
         var obj = JSON.parse(result);
-        alert(obj.message);
+        document.getElementById('result-container').textContent = escapeHTML(obj.message); // Reminder: output encoding must also be enforced on the server side (/api/ssrf endpoint)
         if (obj.passed == 1 ){
             document.getElementById('ssrf-frame-4').style.display = 'none';
             document.getElementById('ssrf-bar-status3').classList.add('ssrf-bar-status')
